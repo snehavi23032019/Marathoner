@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1" />
+    <meta charset="UTF-8" />
+    <title>:: Rub=nForArmForces ::</title>
+    <link rel="stylesheet" type="text/css" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+    <link rel="stylesheet" type="text/css" href="css/animate.css" />
+    <link rel="stylesheet" type="text/css" href="css/jquery.fancybox.min.css" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <script type="text/javascript" src="js/jquery-1.11.1.min.js"></script>
+    
+    <style type="text/css">
+        .img-area .img-slide {box-shadow:0 20px 50px -25px #000}
+        .img-area .img-slide-track {transition: all 1s cubic-bezier(0.7,0,0.3,1)}
+        .img-area .single-img {height:100%;position:relative;z-index:1}
+        .img-area .single-img img {width:100%;transition: all 1s cubic-bezier(0.7,0,0.3,1);transform:scale(1.2)}
+        .img-area .single-img.slick-active img {transform:scale(1);animation:animate 8s 1 ease-in-out;}
+        @keyframes animate {
+            from {
+                transform: scale(1) translate(0px);
+            }
+            to {
+                transform: scale(1.3) translate(0px);
+            }
+        }
+    </style>
+    
+</head>
+
+<body>
+    
+    <div id="page" class="page_wrapper">   
+        <header class="header_wrapper">
+            <div class="container">
+                <div class="header_blk">
+                    <div class="logo_blk"></div>
+                    <div class="menu_blk"></div>
+                </div>
+            </div>
+        </header>
+        <div class="banner_wrapper">
+            <div class="banner_sliderblk img-area">
+                <div class="bannerslider img-slide">
+                    <div class="single-img">
+                        <div class="banner_item">
+                            <img src="images/banner-1.jpg" alt="" />
+                        </div>
+                    </div>
+                    <div class="single-img">
+                        <div class="banner_item">                            
+                            <img src="images/banner-2.jpg" alt="" />
+                        </div>
+                    </div>
+                    <div class="single-img">
+                        <div class="banner_item">
+                            <img src="images/banner-3.jpg" alt="" />
+                        </div>
+                    </div>
+                    <div class="single-img">
+                        <div class="banner_item">
+                            <img src="images/banner-4.jpg" alt="" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init();
+    </script>
+    
+    <script src="js/wow.js"></script>
+    <script>
+        new WOW().init();
+    </script>
+    
+    <script type="text/javascript" src="js/slick.js"></script>
+    <script>
+        $('.bannerslider').slick({
+            slidesToShow: 1,
+            autoplay: true,
+            infinite: true,
+            arrows: false,
+            dots: true,
+            speed: 2000,
+            pauseOnHover: false,
+            fade: true,
+            cssEase: 'ease-in-out',
+            loop: true
+        });
+        
+        $('.testislider').slick({
+            slidesToShow: 3,
+            slidesToScroll: 1,
+            autoplay: true,
+            autoplaySpeed: 2000,
+            infinite: true,
+            arrows: false,
+            dots: false,
+            speed: 1200,
+            pauseOnHover: false
+        });
+        
+    </script>
+    
+    <script src="js/jquery.paroller.js"></script>
+    <script>
+        $(function() {
+            $(window).paroller();
+        });
+    </script>
+    
+    <script src="js/jquery.fancybox.min.js"></script>
+    
+    <script>
+         // Higher number = more zoom
+         let scaleAmount = -0.6;
+
+         function scrollZoom() {
+             const images = document.querySelectorAll("[data-scroll-zoom]");
+             let scrollPosY = 0;
+             scaleAmount = scaleAmount / 100;
+
+             const observerConfig = {
+                 rootMargin: "0% 0% 0% 0%",
+                 threshold: 0
+             };
+
+             // Create separate IntersectionObservers and scroll event listeners for each image so that we can individually apply the scale only if the image is visible
+             images.forEach(image => {
+                 let isVisible = false;
+                 const observer = new IntersectionObserver((elements, self) => {
+                     elements.forEach(element => {
+                         isVisible = element.isIntersecting;
+                     });
+                 }, observerConfig);
+
+                 observer.observe(image);
+
+                 // Set initial image scale on page load
+                 image.style.transform = `scale(${1 + scaleAmount * percentageSeen(image)})`;
+
+                 // Only fires if IntersectionObserver is intersecting
+                 window.addEventListener("scroll", () => {
+                     if (isVisible) {
+                         scrollPosY = window.pageYOffset;
+                         image.style.transform = `scale(${1.5 +
+              scaleAmount * percentageSeen(image)})`;
+                     }
+                 });
+             });
+
+             // Calculates the "percentage seen" based on when the image first enters the screen until the moment it leaves
+             // Here, we get the parent node position/height instead of the image since it's in a container that has a border, but
+             // if your container has no extra height, you can simply get the image position/height
+             function percentageSeen(element) {
+                 const parent = element.parentNode;
+                 const viewportHeight = window.innerHeight;
+                 const scrollY = window.scrollY;
+                 const elPosY = parent.getBoundingClientRect().top + scrollY;
+                 const borderHeight = parseFloat(getComputedStyle(parent).getPropertyValue('border-bottom-width')) + parseFloat(getComputedStyle(element).getPropertyValue('border-top-width'));
+                 const elHeight = parent.offsetHeight + borderHeight;
+
+                 if (elPosY > scrollY + viewportHeight) {
+                     // If we haven't reached the image yet
+                     return 0;
+                 } else if (elPosY + elHeight < scrollY) {
+                     // If we've completely scrolled past the image
+                     return 100;
+                 } else {
+                     // When the image is in the viewport
+                     const distance = scrollY + viewportHeight - elPosY;
+                     let percentage = distance / ((viewportHeight + elHeight) / 100);
+                     percentage = Math.round(percentage);
+
+                     return percentage;
+                 }
+             }
+         }
+
+         scrollZoom();
+     </script>
+    
+    
+    
+</body>
+
+</html>
